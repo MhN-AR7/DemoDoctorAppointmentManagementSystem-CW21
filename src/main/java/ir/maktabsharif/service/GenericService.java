@@ -1,0 +1,14 @@
+package ir.maktabsharif.service;
+
+import ir.maktabsharif.exception.BusinessException;
+import ir.maktabsharif.model.BaseModel;
+
+import java.util.List;
+
+public interface GenericService<T extends BaseModel<ID>, ID> {
+    T register(T t) throws BusinessException;
+    T getById(ID id) throws BusinessException;
+    List<T> getAll();
+    void delete(ID id) throws BusinessException;
+    void validate(T t) throws BusinessException;
+}
